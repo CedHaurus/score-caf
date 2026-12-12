@@ -1,0 +1,127 @@
+<section class="band"><div class="wrap doc">
+<h1>Comment l'algorithme de la Caf désigne qui contrôler</h1>
+<p class="lead">Son nom officiel est « datamining données entrantes », ou DMDE. La version actuelle, le modèle 2025, est utilisée dans les Caf depuis janvier 2026. La Cnaf en a publié le code et une note explicative sur caf.fr. Voici ce qu'ils contiennent, en clair.</p>
+<div class="toc" role="navigation" aria-label="Sur cette page"><a href="#critiques">Ce qu'on lui reproche</a><a href="#cible">Ce qu'il cherche</a><a href="#calcul">Le calcul</a><a href="#modeles">Deux modèles</a><a href="#criteres">Les critères</a><a href="#ecarts">Code et note</a><a href="#sources">Sources</a></div>
+
+<div class="keyfig">
+<div><b>×2,97</b><span>plus de 1 417 € de prestations par mois, le critère qui pèse le plus dans le modèle en vigueur</span></div>
+<div><b>×2,94</b><span>avoir corrigé à la baisse ses ressources pré-remplies</span></div>
+<div><b>×0,26</b><span>être sous tutelle d'un organisme, ce qui protège le plus</span></div>
+</div>
+
+<h2 id="critiques">Ce qu'on lui reproche</h2>
+<p><b>Il fait de la pauvreté un facteur de risque.</b> Prime d'activité, RSA, complément familial, montant total des aides, déclarations trimestrielles : pour un même foyer modeste, ces critères s'additionnent. La Cnaf le reconnaît dans sa note : elle admet une différence de traitement selon la « situation économique », qu'elle juge « nécessaire et appropriée ». C'est le cœur de la critique de La Quadrature du Net : l'algorithme note les allocataires et traite les plus pauvres en suspects.</p>
+<p><b>Il cible les travailleurs pauvres.</b> Le revenu nul sert de référence. Ce sont les foyers aux petits revenus irréguliers, à la prime d'activité, qui grimpent le plus. Au-dessus de 2 Smic, le risque est divisé par près de 3 dans le modèle en vigueur.</p>
+<p><b>Il frappe d'abord les mères isolées et les bénéficiaires du RSA.</b> D'après une étude interne de la Cnaf, que la Cnaf refuse de communiquer et dont La Quadrature du Net a révélé les chiffres, les bénéficiaires du RSA sont 13 % des allocataires mais 39 à 41 % des 5 % de scores les plus élevés. Les mères isolées : 14 % des allocataires, 37 à 40 % de ces scores. Le code n'a pas de case « mère isolée » : le complément familial, le RSA majoré, les déclarations trimestrielles et le foyer à un seul revenu font le travail. Les foyers où quelqu'un est au chômage, et ceux où vit une personne étrangère, sont aussi surreprésentés.</p>
+<p><b>Il punit ceux qui corrigent la Caf.</b> Dans le nouveau modèle, corriger à la baisse des ressources pré-remplies que l'on juge fausses multiplie les chances d'être ciblé par près de 3. C'est le facteur le plus fort des deux modèles.</p>
+<p><b>Il ne cherche pas ce que la Caf vous doit.</b> Un quart des sommes régularisées lors des contrôles sont des rappels en faveur des allocataires. L'algorithme ne s'y intéresse pas : il ne cherche que les trop-perçus.</p>
+<p><b>Il cible sans prouver la fraude.</b> Seuls 7 % des contrôles qu'il déclenche aboutissent à une qualification de fraude. Les autres foyers subissent quand même le contrôle, parfois à domicile.</p>
+<div class="note"><p><b>La contestation.</b> 25 organisations, dont La Quadrature du Net, attaquent l'algorithme devant le Conseil d'État depuis octobre 2024. En janvier 2026, la Défenseure des droits a estimé que la Cnaf ne démontrait pas l'absence de discrimination indirecte. <a href="https://www.laquadrature.net/2026/02/26/notation-des-allocataires-la-cnaf-publie-son-code-mais-omet-lessentiel/" rel="noopener">Lire l'analyse de La Quadrature du Net</a>.</p></div>
+
+<h2 id="cible">Ce qu'il cherche</h2>
+<p>L'algorithme ne cherche pas la fraude. Il prédit le risque qu'un dossier comporte un <b>trop-perçu d'au moins 600 € sur au moins 6 mois</b>, qu'il vienne d'une erreur, d'un oubli ou d'un changement de situation non signalé.</p>
+<p>Pour l'apprendre, la Cnaf s'est servie d'environ 12 000 dossiers contrôlés au hasard en 2022 et 2023. 18 % d'entre eux présentaient ce type de trop-perçu. Les sommes que la Caf devait au contraire à l'allocataire (les « rappels », un quart des montants régularisés lors des contrôles) ne sont pas recherchées.</p>
+<ol class="steps">
+<li><b>Chaque mois</b>Le score est recalculé pour tous les foyers, à partir de 24 mois de données.</li>
+<li><b>Un classement</b>Les dossiers sont triés du score le plus élevé au plus bas.</li>
+<li><b>Une liste</b>Les contrôleurs reçoivent la liste et contrôlent en partant du haut.</li>
+<li><b>Le contrôle</b>Sur pièces ou sur place. En 2024, 166 000 contrôles venaient de l'algorithme.</li>
+</ol>
+
+<h2 id="calcul">Le calcul</h2>
+<p>C'est une régression logistique, une méthode statistique classique. Le modèle part d'un score de départ. Chaque critère qui vous concerne multiplie vos « chances » d'être dans la cible par un facteur : au-dessus de 1, il fait monter le score ; en dessous, il le fait baisser. Les facteurs se cumulent, puis le résultat est ramené entre 0 et 100 %.</p>
+<p>Pour les curieux : score = 1 / (1 + e<sup>−(constante + somme des coefficients)</sup>). Constante de l'ancien modèle : −1,2357 ; du nouveau : −0,8298.</p>
+
+<h2 id="modeles">Deux modèles, mélangés selon la date</h2>
+<p>Depuis 2025, les déclarations trimestrielles de ressources (RSA, prime d'activité) sont pré-remplies avec les données des employeurs et des organismes sociaux. Comme un contrôle porte sur les deux années passées, la Cnaf a construit deux modèles : un pour la période d'avant le pré-remplissage (17 critères), un pour la période d'après (11 critères).</p>
+<p>Le score final mélange les deux. La part du nouveau modèle augmente d'un vingt-quatrième chaque mois depuis le pré-remplissage : mars 2025 dans la plupart des Caf, octobre 2024 dans les 5 Caf pilotes (Alpes-Maritimes, Aube, Hérault, Pyrénées-Atlantiques, Vendée).</p>
+<div class="timeline" aria-label="Part du nouveau modèle dans le score, Caf hors pilotes">
+<div class="legend"><span style="--c:var(--blue)">nouveau modèle</span><span style="--c:var(--sky2)">ancien modèle</span></div>
+<div class="tl"><span>janv. 2026</span><span class="t"><i style="width:46%;background:var(--blue)"></i></span><b>46 %</b></div>
+<div class="tl"><span>avril 2026</span><span class="t"><i style="width:58%;background:var(--blue)"></i></span><b>58 %</b></div>
+<div class="tl"><span>juil. 2026</span><span class="t"><i style="width:71%;background:var(--blue)"></i></span><b>71 %</b></div>
+<div class="tl"><span>oct. 2026</span><span class="t"><i style="width:83%;background:var(--blue)"></i></span><b>83 %</b></div>
+<div class="tl"><span>déc. 2026</span><span class="t"><i style="width:92%;background:var(--blue)"></i></span><b>92 %</b></div>
+<div class="tl"><span>févr. 2027</span><span class="t"><i style="width:100%;background:var(--blue)"></i></span><b>100 %</b></div>
+</div>
+<p>À partir de février 2027, seul le nouveau modèle compte (depuis septembre 2026 dans les Caf pilotes). Le simulateur applique automatiquement la part du mois choisi.</p>
+
+<h2 id="criteres">Les critères et leur poids</h2>
+<p>Ce qui pèse le plus dans le modèle en vigueur (le nouveau), dans un sens et dans l'autre :</p>
+<div class="orbar"><span>Plus de 1 417 €<br><small style="color:var(--mute)">Total de toutes vos prestations</small></span><span class="t"><i style="left:50%;width:40.13509789434669%;background:var(--up)"></i></span><b style="color:var(--up)">×2,97</b></div>
+<div class="orbar"><span>Oui, sur au moins 2 déclarations, de plus de 150 € en moyenne<br><small style="color:var(--mute)">Vous avez corrigé à la baisse des ressources pré-remplies</small></span><span class="t"><i style="left:50%;width:39.778959536087775%;background:var(--up)"></i></span><b style="color:var(--up)">×2,94</b></div>
+<div class="orbar"><span>Plus de 250 €<br><small style="color:var(--mute)">Prime d'activité</small></span><span class="t"><i style="left:50%;width:35.756969739429614%;background:var(--up)"></i></span><b style="color:var(--up)">×2,64</b></div>
+<div class="orbar"><span>Oui<br><small style="color:var(--mute)">Un enfant de 19 ans ou plus vit chez vous</small></span><span class="t"><i style="left:50%;width:28.210518525680932%;background:var(--up)"></i></span><b style="color:var(--up)">×2,15</b></div>
+<div class="orbar"><span>De 150 à 250 €<br><small style="color:var(--mute)">Prime d'activité</small></span><span class="t"><i style="left:50%;width:25.674552637367803%;background:var(--up)"></i></span><b style="color:var(--up)">×2,01</b></div>
+<div class="orbar"><span>Oui, sans interruption sur les 2 ans<br><small style="color:var(--mute)">Activité non salariée (indépendant, micro-entrepreneur) dans les 2 dernières années</small></span><span class="t"><i style="left:50%;width:22.17595688378028%;background:var(--up)"></i></span><b style="color:var(--up)">×1,82</b></div>
+<div class="orbar"><span>Vous ou votre conjoint êtes à la retraite<br><small style="color:var(--mute)">Qui travaille dans votre foyer ?</small></span><span class="t"><i style="right:50%;width:18.65911336403435%;background:var(--down)"></i></span><b style="color:var(--down)">×0,60</b></div>
+<div class="orbar"><span>Oui<br><small style="color:var(--mute)">Vous employez une assistante maternelle ou une garde à domicile (2 ans)</small></span><span class="t"><i style="right:50%;width:20.05200342136807%;background:var(--down)"></i></span><b style="color:var(--down)">×0,58</b></div>
+<div class="orbar"><span>2 Smic ou plus<br><small style="color:var(--mute)">Revenus du foyer par mois, comparés au Smic</small></span><span class="t"><i style="right:50%;width:38.30937384631387%;background:var(--down)"></i></span><b style="color:var(--down)">×0,35</b></div>
+<div class="orbar"><span>Oui<br><small style="color:var(--mute)">Votre dossier est géré par une tutelle (association, Udaf)</small></span><span class="t"><i style="right:50%;width:50%;background:var(--down)"></i></span><b style="color:var(--down)">×0,26</b></div>
+<p>Tous les critères, dans les deux modèles. « Référence » désigne la situation à laquelle les autres sont comparées ; « absent » signifie que le modèle n'utilise pas ce critère.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Critère</th><th>Situation</th><th>Ancien modèle</th><th>Nouveau modèle</th></tr></thead>
+<tbody>
+<tr><td rowspan="3"><b>Qui travaille dans votre foyer ?</b></td><td>Couple : les deux travaillent</td><td class="n" style="color:var(--down);font-weight:700">×0,80</td><td class="n" style="color:var(--down);font-weight:700">×0,80</td></tr>
+<tr><td>Vous ou votre conjoint êtes à la retraite</td><td class="n" style="color:var(--down);font-weight:700">×0,83</td><td class="n" style="color:var(--down);font-weight:700">×0,60</td></tr>
+<tr><td>Couple : un des deux est sans activité</td><td class="n" style="color:var(--up);font-weight:700">×1,27</td><td class="n" style="color:var(--up);font-weight:700">×1,26</td></tr>
+<tr><td rowspan="4"><b>Vos enfants qui avaient déjà 16 ans il y a deux ans (18 ans environ aujourd'hui)</b></td><td>Au moins un est étudiant</td><td class="n" style="color:var(--up);font-weight:700">×1,47</td><td class="n">absent</td></tr>
+<tr><td>Au moins un est salarié</td><td class="n" style="color:var(--down);font-weight:700">×0,98</td><td class="n">absent</td></tr>
+<tr><td>Au moins un est sans activité</td><td class="n" style="color:var(--up);font-weight:700">×1,57</td><td class="n">absent</td></tr>
+<tr><td>Autre : apprenti, stagiaire, chômeur, lycéen</td><td class="n" style="color:var(--up);font-weight:700">×1,21</td><td class="n">absent</td></tr>
+<tr><td rowspan="1"><b>Un enfant de 19 ans ou plus vit chez vous</b></td><td>Oui</td><td class="n" style="color:var(--up);font-weight:700">×1,49</td><td class="n" style="color:var(--up);font-weight:700">×2,15</td></tr>
+<tr><td rowspan="1"><b>Votre dossier est géré par une tutelle (association, Udaf)</b></td><td>Oui</td><td class="n" style="color:var(--down);font-weight:700">×0,33</td><td class="n" style="color:var(--down);font-weight:700">×0,26</td></tr>
+<tr><td rowspan="2"><b>Total de toutes vos prestations</b></td><td>De 200 à 1 417 €</td><td class="n" style="color:var(--up);font-weight:700">×1,49</td><td class="n" style="color:var(--up);font-weight:700">×1,82</td></tr>
+<tr><td>Plus de 1 417 €</td><td class="n" style="color:var(--up);font-weight:700">×1,88</td><td class="n" style="color:var(--up);font-weight:700">×2,97</td></tr>
+<tr><td rowspan="3"><b>Prime d'activité</b></td><td>Jusqu'à 150 €</td><td class="n" style="color:var(--up);font-weight:700">×1,25</td><td class="n" style="color:var(--up);font-weight:700">×1,50</td></tr>
+<tr><td>De 150 à 250 €</td><td class="n" style="color:var(--up);font-weight:700">×1,86</td><td class="n" style="color:var(--up);font-weight:700">×2,01</td></tr>
+<tr><td>Plus de 250 €</td><td class="n" style="color:var(--up);font-weight:700">×2,70</td><td class="n" style="color:var(--up);font-weight:700">×2,64</td></tr>
+<tr><td rowspan="3"><b>RSA</b></td><td>Jusqu'à 545 €</td><td class="n" style="color:var(--up);font-weight:700">×1,30</td><td class="n">absent</td></tr>
+<tr><td>De 545 à 560 €</td><td class="n" style="color:var(--up);font-weight:700">×1,18</td><td class="n">absent</td></tr>
+<tr><td>Plus de 560 €</td><td class="n" style="color:var(--up);font-weight:700">×1,83</td><td class="n">absent</td></tr>
+<tr><td rowspan="4"><b>Allocations familiales</b></td><td>Jusqu'à 155 €</td><td class="n" style="color:var(--down);font-weight:700">×1,00</td><td class="n">absent</td></tr>
+<tr><td>De 155 à 335 €</td><td class="n" style="color:var(--down);font-weight:700">×0,92</td><td class="n">absent</td></tr>
+<tr><td>De 335 à 525 €</td><td class="n" style="color:var(--down);font-weight:700">×0,78</td><td class="n">absent</td></tr>
+<tr><td>Plus de 525 €</td><td class="n" style="color:var(--down);font-weight:700">×0,80</td><td class="n">absent</td></tr>
+<tr><td rowspan="3"><b>Complément familial</b></td><td>Montant partiel (moins que le montant de base)</td><td class="n" style="color:var(--up);font-weight:700">×1,86</td><td class="n">absent</td></tr>
+<tr><td>Montant de base</td><td class="n" style="color:var(--up);font-weight:700">×1,44</td><td class="n">absent</td></tr>
+<tr><td>Montant majoré</td><td class="n" style="color:var(--up);font-weight:700">×1,56</td><td class="n">absent</td></tr>
+<tr><td rowspan="6"><b>Revenus du foyer par mois, comparés au Smic</b></td><td>Moins de 0,4 Smic</td><td class="n" style="color:var(--up);font-weight:700">×1,01</td><td class="n" style="color:var(--up);font-weight:700">×1,07</td></tr>
+<tr><td>De 0,4 à 0,6 Smic</td><td class="n" style="color:var(--down);font-weight:700">×0,83</td><td class="n" style="color:var(--down);font-weight:700">×0,83</td></tr>
+<tr><td>De 0,6 à 1 Smic</td><td class="n" style="color:var(--up);font-weight:700">×1,07</td><td class="n" style="color:var(--down);font-weight:700">×0,97</td></tr>
+<tr><td>De 1 à 1,5 Smic</td><td class="n" style="color:var(--up);font-weight:700">×1,07</td><td class="n" style="color:var(--down);font-weight:700">×0,97</td></tr>
+<tr><td>De 1,5 à 2 Smic</td><td class="n" style="color:var(--down);font-weight:700">×0,96</td><td class="n" style="color:var(--down);font-weight:700">×0,81</td></tr>
+<tr><td>2 Smic ou plus</td><td class="n" style="color:var(--down);font-weight:700">×0,50</td><td class="n" style="color:var(--down);font-weight:700">×0,35</td></tr>
+<tr><td rowspan="2"><b>Vous remplissez des déclarations trimestrielles (RSA, prime d'activité)</b></td><td>Oui, en déclarant une pension alimentaire</td><td class="n" style="color:var(--up);font-weight:700">×1,88</td><td class="n">absent</td></tr>
+<tr><td>Oui, sans pension alimentaire</td><td class="n" style="color:var(--up);font-weight:700">×1,90</td><td class="n">absent</td></tr>
+<tr><td rowspan="2"><b>Activité non salariée (indépendant, micro-entrepreneur) dans les 2 dernières années</b></td><td>Oui, sans interruption sur les 2 ans</td><td class="n">référence</td><td class="n" style="color:var(--up);font-weight:700">×1,82</td></tr>
+<tr><td>Oui, avec un début ou un arrêt</td><td class="n" style="color:var(--up);font-weight:700">×1,82</td><td class="n" style="color:var(--up);font-weight:700">×1,82</td></tr>
+<tr><td rowspan="2"><b>Vos ressources ont été abattues ou neutralisées (chômage, arrêt d'activité)</b></td><td>Oui, dans les 12 derniers mois</td><td class="n" style="color:var(--up);font-weight:700">×1,22</td><td class="n">absent</td></tr>
+<tr><td>Oui, il y a 13 à 24 mois</td><td class="n" style="color:var(--up);font-weight:700">×1,04</td><td class="n">absent</td></tr>
+<tr><td rowspan="1"><b>Vous avez corrigé à la baisse des ressources pré-remplies</b></td><td>Oui, sur au moins 2 déclarations, de plus de 150 € en moyenne</td><td class="n">absent</td><td class="n" style="color:var(--up);font-weight:700">×2,94</td></tr>
+<tr><td rowspan="2"><b>Entrées ou sorties du RSA dans les 12 derniers mois</b></td><td>Une</td><td class="n" style="color:var(--up);font-weight:700">×1,05</td><td class="n" style="color:var(--up);font-weight:700">×1,48</td></tr>
+<tr><td>Deux ou plus</td><td class="n" style="color:var(--up);font-weight:700">×1,26</td><td class="n" style="color:var(--up);font-weight:700">×1,76</td></tr>
+<tr><td rowspan="1"><b>Vous avez confirmé garder un logement étudiant l'été (2 ans)</b></td><td>Oui</td><td class="n" style="color:var(--up);font-weight:700">×1,78</td><td class="n" style="color:var(--up);font-weight:700">×1,21</td></tr>
+<tr><td rowspan="1"><b>Un projet d'accompagnement RSA a été enregistré (2 ans)</b></td><td>Oui</td><td class="n" style="color:var(--down);font-weight:700">×0,86</td><td class="n">absent</td></tr>
+<tr><td rowspan="1"><b>Vous employez une assistante maternelle ou une garde à domicile (2 ans)</b></td><td>Oui</td><td class="n" style="color:var(--down);font-weight:700">×0,66</td><td class="n" style="color:var(--down);font-weight:700">×0,58</td></tr>
+</tbody></table></div>
+<p>Les montants sont des moyennes mensuelles sur 12 mois. Le code les exprime en euros de 2024 : ils sont divisés chaque mois par la base mensuelle des allocations familiales, puis comparés à des seuils calculés sur 466,44 €. Les revenus sont comparés au Smic mensuel.</p>
+
+<h2 id="ecarts">Ce que le code dit, et que la note ne dit pas</h2>
+<p>En comparant le code publié et la note explicative de la Cnaf, plusieurs différences apparaissent :</p>
+<ul>
+<li><b>La « pension alimentaire » ne mesure pas la pension.</b> Déclarer une pension (×1,88) ou n'en déclarer aucune (×1,90) produit presque le même effet. Seuls les foyers qui ne remplissent aucune déclaration trimestrielle servent de référence. En pratique, le critère revient à « être au RSA ou à la prime d'activité », ce que d'autres critères comptent déjà.</li>
+<li><b>Les entrées et sorties du RSA</b> sont comptées sur 12 mois dans le code, et non sur 24 comme l'écrit la note.</li>
+<li><b>Le mélange des deux modèles</b> divise toujours par 24 dans le code, alors que la note annonce une division par le nombre de mois disponibles s'il est plus petit.</li>
+<li><b>L'activité non salariée</b> n'a pas le même sens dans les deux modèles : l'ancien compte un début ou un arrêt d'activité, le nouveau sa simple présence.</li>
+<li><b>Les montants</b> présentés comme des « moyennes » sont des cumuls sur 12 mois : pour un dossier de moins d'un an, ils sont sous-estimés.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://caf.fr/professionnels/etudes-et-international/donnees-et-outils/modele-de-datamining-donnees-entrantes" rel="noopener">Cnaf : modèle de datamining données entrantes</a>, code source (4 programmes) et note explicative</li>
+<li><a href="https://www.laquadrature.net/2026/02/26/notation-des-allocataires-la-cnaf-publie-son-code-mais-omet-lessentiel/" rel="noopener">La Quadrature du Net : « Notation des allocataires : la CNAF publie son code mais omet l'essentiel »</a>, 26 février 2026</li>
+<li>Défenseure des droits : avis rendu public le 20 janvier 2026</li>
+</ul>
+<p>Score Caf reprend les coefficients du code publié à toutes les décimales. Si vous repérez une erreur, <a href="https://christopheboutry.com/" rel="noopener">écrivez-moi</a>.</p>
+</div></section>
