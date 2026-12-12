@@ -10,7 +10,6 @@
 </p>
 
 <p align="center">
-  <a href="../../actions/workflows/verifier.yml"><img src="../../actions/workflows/verifier.yml/badge.svg" alt="Calcul vérifié"></a>
   <img src="https://img.shields.io/badge/donn%C3%A9es%20collect%C3%A9es-aucune-0b4a92" alt="Aucune donnée collectée">
   <img src="https://img.shields.io/badge/Mozilla%20Observatory-A%2B-0b4a92" alt="Mozilla Observatory A+">
   <img src="https://img.shields.io/badge/licence-AGPL--3.0%20%2F%20CC%20BY--SA-0b4a92" alt="Licences">
