@@ -89,7 +89,7 @@ def gabarit(fichier, chemin, titre, desc, corps, classe):
 </div></section>
 <footer class="band"><div class="wrap">
 <p><b>Score Caf</b> est un outil indépendant. Il n'est ni édité, ni validé, ni financé par la Caf ou la Cnaf. Le résultat est une estimation, pas votre score réel, et n'a aucune valeur officielle.</p>
-<nav aria-label="Pied de page"><a href="/algorithme/">L'algorithme</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><a href="https://christopheboutry.com" rel="noopener">christopheboutry.com</a></nav>
+<nav aria-label="Pied de page"><a href="/algorithme/">L'algorithme</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><a href="https://github.com/CedHaurus/score-caf" rel="noopener">Code source sur GitHub</a><a href="https://christopheboutry.com" rel="noopener">christopheboutry.com</a></nav>
 </div></footer>
 {'<script src="/assets/sim.js?v={VER}" defer></script>' if chemin == "/" else ''}
 <script src="/assets/site.js?v={VER}" defer></script>
